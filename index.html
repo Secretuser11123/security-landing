@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алексей Смирнов — Эксперт по информационной безопасности</title>
+  <meta name="description" content="Услуги по информационной безопасности: аудит, пентест, обучение персонала.">
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-card: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.3);
+      --radius-lg: 1.5rem;
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.9);
+      --transition-fast: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #020617 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #0ea5e9 45%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b1220;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.6);
+    }
+
+    .logo-text-main {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: var(--transition-fast);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+      border-color: var(--border-soft);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    /* Hero / Intro */
+    .hero {
+      background: radial-gradient(circle at top left, #1d283a 0, #020617 55%);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      opacity: 0.08;
+      background-image: radial-gradient(circle at 0 0, #38bdf8 0, transparent 55%),
+                        radial-gradient(circle at 100% 0, #22c55e 0, transparent 55%);
+      z-index: -1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      font-size: 0.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.35);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hero-highlight {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+      line-height: 1.7;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.86rem;
+    }
+
+    .meta-pill {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.5), #020617);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .meta-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+                  background var(--transition-fast), border-color var(--transition-fast),
+                  color var(--transition-fast);
+      background: none;
+      color: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #0b1220;
+      box-shadow: 0 14px 40px rgba(56, 189, 248, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 55px rgba(56, 189, 248, 0.75);
+    }
+
+    .btn-outline {
+      border-color: var(--border-soft);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(56, 189, 248, 0.7);
+      color: var(--text-main);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .btn-icon {
+      font-size: 1.05rem;
+      line-height: 0;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-note span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-badge {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(34, 197, 94, 0.1);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    /* Right column: Services + Contacts */
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, #020617 0, #020617 50%, #020617 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.5rem 1.5rem 1.35rem;
+      box-shadow: 0 18px 55px rgba(15, 23, 42, 0.85);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      gap: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .services-list {
+      display: grid;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-item {
+      border-radius: 1rem;
+      padding: 0.7rem 0.75rem;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), #020617);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.87rem;
+    }
+
+    .service-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .service-title {
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+
+    .service-text {
+      color: var(--text-muted);
+    }
+
+    .services-footnote {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Contact */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+    }
+
+    .field-label {
+      color: var(--text-muted);
+    }
+
+    .input,
+    .textarea {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 0.9rem;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color var(--transition-fast),
+                  box-shadow var(--transition-fast),
+                  background var(--transition-fast);
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    .textarea {
+      min-height: 80px;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      border-color: rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+      background: #020617;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      justify-content: space-between;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .contact-link {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.78rem;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem 2.2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(15, 23, 42, 0.95);
+      margin-top: 2rem;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .footer-link:hover {
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--text-main);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .side {
+        order: -1;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        align-self: stretch;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding-inline: 1rem;
+      }
+
+      .hero {
+        padding: 1.5rem;
+      }
+
+      footer {
+        padding-inline: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">AS</div>
+        <div>
+          <div class="logo-text-main">Алексей Смирнов</div>
+          <div class="logo-text-sub">Эксперт по информационной безопасности</div>
+        </div>
+      </div>
+      <nav>
+        <a>Обо мне</a>
+        <a>Услуги</a>
+        <a>Контакты</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Левая колонка: интро -->
+      <section class="hero" id="about">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          <span>Информационная безопасность · Red / Blue Team</span>
+        </div>
+
+        <h1 class="hero-title">
+          Помогаю проверить и усилить<br />
+          защиту <span class="hero-highlight">вашего бизнеса</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Провожу аудит, моделирование угроз, тестирование на проникновение и
+          обучаю команды реагировать на инциденты. Без лишней «магии» и
+          сложных слов — только понятные рекомендации и приоритеты.
+        </p>
+
+        <div class="hero-meta">
+          <div class="meta-pill">
+            <span class="meta-dot"></span>
+            8+ лет в ИБ
+          </div>
+          <div class="meta-pill">OWASP, MITRE ATT&amp;CK, ISO 27001</div>
+          <div class="meta-pill">Работаю по NDA, отчёты для C-level</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="empty.html" class="btn btn-primary">
+            <span>Запросить аудит</span>
+            <span class="btn-icon">↗</span>
+          </a>
+          <a class="btn btn-outline">
+            <span class="btn-icon">✉</span>
+            <span>Написать на почту</span>
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span>
+            <span class="hero-badge">Сроки</span>
+            Типовой отчёт по пентесту — от 5 рабочих дней.
+          </span>
+          <span>
+            <span class="hero-badge">Формат</span>
+            Дистанционно по всему миру, возможен выезд.
+          </span>
+        </div>
+      </section>
+
+      <!-- 5gug1t{h1dd3n} -->
+      <aside class="side">
+        <section class="card" id="services">
+          <div class="card-header">
+            <div class="card-title">Ключевые услуги</div>
+            <div class="card-tag">ИБ / Cybersecurity</div>
+          </div>
+
+          <div class="services-list">
+            <div class="service-item">
+              <div class="service-icon">①</div>
+              <div>
+                <div class="service-title">Тестирование на проникновение (Pentest)</div>
+                <div class="service-text">
+                  Web, API, инфраструктура, мобильные приложения. Отчёт с
+                  приоритизацией рисков и рекомендациями по устранению.
+                </div>
+              </div>
+            </div>
+
+            <div class="service-item">
+              <div class="service-icon">②</div>
+              <div>
+                <div class="service-title">Аудит безопасности и анализ настроек</div>
+                <div class="service-text">
+                  Проверка конфигураций AD, VPN, почты, облака, сетевых
+                  устройств. Выявление точек отказа и потенциальных векторов
+                  атаки.
+                </div>
+              </div>
+            </div>
+
+            <div class="service-item">
+              <div class="service-icon">③</div>
+              <div>
+                <div class="service-title">Обучение сотрудников и фишинг-кампании</div>
+                <div class="service-text">
+                  Практические тренинги по безопасной работе, имитация
+                  фишинговых рассылок с понятной аналитикой результатов.
+                </div>
+              </div>
+            </div>
+
+            <div class="service-item">
+              <div class="service-icon">④</div>
+              <div>
+                <div class="service-title">Инцидент-респонс и разбор атак</div>
+                <div class="service-text">
+                  Помощь в расследовании инцидентов, сбор артефактов,
+                  рекомендации по предотвращению повторения атаки.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="services-footnote">
+            Работаю как с небольшими компаниями, так и с распределёнными
+            инфраструктурами. Формат и глубина проверки подстраиваются под ваши
+            риски и бюджет.
+          </div>
+        </section>
+
+  <script>
+    // Текущий год в подвале
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
